@@ -4,14 +4,15 @@ A Meitou code mod for inspecting and understanding the game's AI runtime, with a
 
 ## Project status
 
-This repository is the dedicated home for Meitou AI Analyzer. Runtime capture, UI integration, and write operations must be implemented against documented Meitou APIs and verified engine behavior. Do not assume that an exposed setter is a safe runtime mutation path.
+This repository is the dedicated home for Meitou AI Analyzer. The current project is a minimal loadable mod scaffold; runtime capture, UI integration, and write operations still need to be implemented and verified against the pinned Meitou engine APIs. Do not assume that an exposed setter is a safe runtime mutation path.
 
 ## Baseline
 
 - Meitou baseline: v0.57.0
 - Engine reference: `Meitou-Modding-Ecosystem/MeitouClientSandbox`
 - Target framework: .NET 11
-- Mod entry point and manifest are defined by the project under `MeitouAIAnalyzer/`.
+- Mod project: `MeitouAIAnalyzer/MeitouAIAnalyzer.csproj`
+- Manifest: `MeitouAIAnalyzer/meitou.json`
 
 ## Development
 
