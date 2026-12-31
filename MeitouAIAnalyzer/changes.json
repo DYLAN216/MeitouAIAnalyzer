@@ -1,0 +1,9 @@
+[
+  {
+    "version": "0.1.5",
+    "lines": [
+      "Initial dedicated Meitou AI Analyzer repository scaffold.",
+      "Removed inherited BeterImprisoned project and publishing configuration."
+    ]
+  }
+]
