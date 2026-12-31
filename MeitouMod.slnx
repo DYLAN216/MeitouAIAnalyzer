@@ -1,7 +1,7 @@
 <Solution>
   <Project Path="Play/Play.csproj" />
-  <Folder Name="/ExampleMod/">
-    <Project Path="ExampleMod/ExampleMod.csproj" />
+  <Folder Name="/MeitouAIAnalyzer/">
+    <Project Path="MeitouAIAnalyzer/MeitouAIAnalyzer.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/StructureImport/StructureImport.csproj" />
