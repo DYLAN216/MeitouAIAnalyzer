@@ -1,6 +1,6 @@
 {
   "id": "dylan.meitou-ai-analyzer",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "apiVersion": 11,
   "gameVersion": ">=0.59.2 <0.60.0",
   "assemblies": [
