@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.1.7",
+    "lines": [
+      "Added an F10 debug-menu entry to open the native Meitou AI Analyzer panel.",
+      "Added the initial native panel shell; AI runtime inspection is not implemented yet."
+    ]
+  },
+  {
     "version": "0.1.5",
     "lines": [
       "Initial dedicated Meitou AI Analyzer repository scaffold.",
