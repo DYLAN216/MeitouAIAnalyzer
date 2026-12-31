@@ -85,3 +85,11 @@ jobs:
           if any(job["result"] != "success" for job in results.values()):
               raise SystemExit("A prerequisite failed, was cancelled, or was skipped")
           PY
+
+      - name: Upload Meitou AI Analyzer install package
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeitouAIAnalyzer-${{ github.sha }}
+          path: ${{ runner.temp }}/mods/MeitouAIAnalyzer/
+          if-no-files-found: error
+          retention-days: 14
