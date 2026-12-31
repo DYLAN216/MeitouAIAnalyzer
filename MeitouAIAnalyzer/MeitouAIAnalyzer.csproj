@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <AssemblyName>BeterImprisoned</AssemblyName>
-    <RootNamespace>BeterImprisoned</RootNamespace>
+    <AssemblyName>MeitouAIAnalyzer</AssemblyName>
+    <RootNamespace>MeitouAIAnalyzer</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

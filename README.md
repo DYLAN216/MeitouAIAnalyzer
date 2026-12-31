@@ -1,59 +1,36 @@
-# BeterImprisoned
+# Meitou AI Analyzer
 
-Native Meitou code mod that routes a captured character's backpack to a holding container, or to the recorded slave owner when no local container exists. GPL-3.0-or-later.
+A Meitou code mod for inspecting and understanding the game's AI runtime, with a visual interface for exploring character-level and squad-level state. The long-term goal is to make currently opaque AI state easier to inspect and, where Meitou exposes safe command paths, modify.
 
-- Build and run locally with Visual Studio, VS Code or the terminal (this repo's engine or the installed launcher, deployed to the game): [docs/play.md](docs/play.md).
-- Setting up the repos on your machine: [docs/local-development.md](docs/local-development.md).
-- Instructing agents on a change that spans repos: [docs/agents-across-repos.md](docs/agents-across-repos.md).
-- Agent rules for the engine pin, versions, CI and releases: [CLAUDE.md](CLAUDE.md) (same as `AGENTS.md`); step-by-step procedures:
-  `.claude/skills/meitou-engine-release`.
-- Checking a built mod against the newest Meitou release (CI does it on every PR): [docs/refcheck.md](docs/refcheck.md).
-- Publishing the mod to the Steam Workshop for the first time, then on every release: [docs/steam-workshop.md](docs/steam-workshop.md).
-- Turning `.glb` models (Meshy, Hi3D, Blender) into buildable structures, no FCS needed: [docs/structures.md](docs/structures.md);
-  getting a generated model's polycount, size and textures right first: [docs/model-prep.md](docs/model-prep.md).
+## Project status
 
-## Build and test
+This repository is the dedicated home for Meitou AI Analyzer. The current project is a minimal loadable mod scaffold; runtime capture, UI integration, and write operations still need to be implemented and verified against the pinned Meitou engine APIs. Do not assume that an exposed setter is a safe runtime mutation path.
 
-Open `MeitouMod.slnx` in Visual Studio or build the solution with the repository's local Meitou engine setup. Follow [docs/local-development.md](docs/local-development.md) to refresh the engine submodule before building.
+## Baseline
 
-## Numbers
+- Meitou baseline: v0.57.0
+- Engine reference: `Meitou-Modding-Ecosystem/MeitouClientSandbox`
+- Target framework: .NET 11
+- Mod project: `MeitouAIAnalyzer/MeitouAIAnalyzer.csproj`
+- Manifest: `MeitouAIAnalyzer/meitou.json`
 
-Task types (`AddGoalType`, `AddJobType`) and dialogue codes (`AddDialogueCondition`, `AddDialogueEffect`) are shared by every loaded mod, and the
-game refuses a mod that claims one already taken. Each mod claims numbers only inside its own block of 100
-([mod number blocks](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/numbers.md)) and lists them here; `NumbersTests` checks
-the list against the block. This mod does not claim task types or dialogue codes.
+## Development
 
-| Number | Pool | Use |
-| --- | --- | --- |
+1. Clone this repository with submodules:
+   `git clone --recurse-submodules https://github.com/DYLAN216/MeitouAIAnalyzer.git`
+2. If the submodules were not initialized:
+   `git submodule update --init --recursive`
+3. Open `MeitouMod.slnx` in Visual Studio or build with the .NET 11 SDK.
+4. Follow [docs/local-development.md](docs/local-development.md) for engine setup and local deployment.
 
-## Layout
+## Architecture principles
 
-- `engine/`: MeitouClient as a git submodule, pinned to the engine commit the mod builds against. `git pull` does not move it: after
-  every pull run `powershell -ExecutionPolicy Bypass -File tools\Update-Local.ps1 -Clean -Build`
-  ([keep clones current](docs/local-development.md#keep-clones-current)).
-- `<Mod>/`: the mod's project, `meitou.json` and `changes.json` (the What's new list, newest first). `<Mod>.Tests/`: its tests (synthetic worlds, no game install needed).
-  `<Mod>.Data/` (optional): a generator that writes `<Mod>.mod` from the installed game. `<Mod>/Structures/` (optional): `.glb` models
-  imported as buildable structures on deploy ([docs/structures.md](docs/structures.md)).
-- `meitou.lock.json`: the framework releases the mods build against
-  ([framework lock](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/framework-lock.md)); the Framework update workflow moves it
-  to new releases and merges when CI passes ([framework update](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/framework-update.md)).
-- `Play/`: one-click build, deploy and run.
-- `tools/`: `Update-Local.ps1`, the local pull and engine-pin check ([keep clones current](docs/local-development.md#keep-clones-current));
-  `Switch-Engine.ps1` and `Use-ForkEngine.ps1`, local engine switching ([play every mod on the fork](docs/local-development.md#play-every-mod-on-the-fork));
-  `refcheck.sh` and `RefCheck/`, the engine-reference check ([docs/refcheck.md](docs/refcheck.md)); `StructureImport/`, the model import ([docs/structures.md](docs/structures.md)); `model-info.py` and `prepare-model.py`,
-  model checks and texture shrinking ([docs/model-prep.md](docs/model-prep.md)).
-- `Directory.Build.props` imports the engine's, so mods build with the game's settings (warnings are errors).
-- `Directory.Build.rsp` stamps the engine references as the oldest Meitou release the mods support, equal to each `gameVersion` floor: the
-  game refuses a mod referencing a newer engine stamp, and the submodule builds `1.0.0.0`
-  ([versioning](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/versioning.md)). The Meitou compatibility workflow checks the
-  mods daily against new Meitou releases ([meitou compat](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/meitou-compat.md)).
+- Keep the analyzer independent from gameplay mods such as Stealth Rebalanced.
+- Read runtime state on a verified simulation-safe path and publish immutable snapshots to UI.
+- Never retain mutable world, character, AI, squad, or frame objects across callbacks.
+- Route mutations through documented Meitou commands and verify application from a later snapshot.
+- Distinguish character-level AI state, squad blackboard state, queued orders, persistent jobs, running tasks, and chooser decision traces.
 
-## Branches
+## Repository infrastructure
 
-PRs into `beta`; CI (build and tests) must pass. `beta` is promoted to `main` once tested in play, and production goes through a PR to
-`release`. Each merge into `release` tags it `<slug>-v<version>` and publishes the mod's zip (`.github/workflows/release.yml`) unless that
-tag exists; `tools\Tag-Release.ps1` is the manual fallback.
-
-- A new repo gets only `beta` from the template; its first push runs `.github/workflows/branches.yml`, which creates `main` and `release`
-  from `beta` (without publishing anything). Run it by hand (Actions > Permanent branches) if a branch is ever missing.
-- New-repository branch protections and permanent beta/main/release reviews: [docs/branch-policy.md](docs/branch-policy.md). Templates copy source; GutenStructure applies settings through reconciliation.
+The repository retains the Meitou template's engine and build tooling, submodules, reference checks, and branch workflows. Project-specific workflows and documentation should refer only to Meitou AI Analyzer.

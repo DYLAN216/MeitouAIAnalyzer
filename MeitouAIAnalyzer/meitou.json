@@ -1,0 +1,10 @@
+{
+  "id": "dylan.meitou-ai-analyzer",
+  "version": "0.1.6",
+  "apiVersion": 11,
+  "gameVersion": ">=0.59.2 <0.60.0",
+  "assemblies": [
+    "MeitouAIAnalyzer.dll"
+  ],
+  "entry": "MeitouAIAnalyzer.MeitouAIAnalyzerEntry"
+}
