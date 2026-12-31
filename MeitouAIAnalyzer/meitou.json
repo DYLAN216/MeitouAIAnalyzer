@@ -6,5 +6,5 @@
   "assemblies": [
     "MeitouAIAnalyzer.dll"
   ],
-  "entry": "MeitouAIAnalyzer.MeItouAIAnalyzerEntry"
+  "entry": "MeitouAIAnalyzer.MeitouAIAnalyzerEntry"
 }
