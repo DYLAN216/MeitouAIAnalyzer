@@ -1,8 +1,8 @@
 {
   "id": "dylan.meitou-ai-analyzer",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "apiVersion": 11,
-  "gameVersion": ">=0.57.0 <0.58.0",
+  "gameVersion": ">=0.59.2 <0.60.0",
   "assemblies": [
     "MeitouAIAnalyzer.dll"
   ],
