@@ -2,7 +2,7 @@ name: CI
 'on':
   workflow_dispatch: null
   pull_request:
-    branches: [beta, main, release]
+    branches: [beta, main, release, chore/clean-template-references]
   push:
     branches: [beta, main, release]
 
@@ -70,7 +70,7 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1
+      - uses: actions/setup-dotnet@26.0ec14cb23fa6904739307f278c14f94c95bf1
         with:
           dotnet-version: 11.0.x
       - name: Check engine references against the newest Meitou release
